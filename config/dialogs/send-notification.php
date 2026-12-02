@@ -1,6 +1,7 @@
 <?php
 
 use KirbyPushNotifications\Repositories\SubscriptionsRepository;
+use Kirby\Toolkit\HtmlString;
 use Kirby\Uuid\Uuid;
 use Kirby\Toolkit\Str;
 
@@ -17,7 +18,7 @@ return [
             return [
                 'component' => 'k-text-dialog',
                 'props' => [
-                    'text' => t('philippoehrlein.push-notifications.panel.send-notification.no-subscriptions.text'),
+                    'text' => HtmlString::translate('philippoehrlein.push-notifications.panel.send-notification.no-subscriptions.text'),
                     'theme' => 'info',
                     'cancelButton' => false
                 ],
@@ -142,7 +143,9 @@ return [
         $title = $data['title'];
         $channel = $data['channel'];
         $body = $data['body'];
-        $url = $data['url'] ? Uuid::for($data['url'])->toUrl() : site()->url();
+        $pageReference = $data['url'] ?? '';
+        $url = ($pageReference !== '' ? Uuid::from($pageReference, 'page')?->toUrl() : null)
+            ?? site()->url();
         $language = $data['language'] ?? null;
 
         $payload = [
